@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101318">
+  <title>Nuestra Historia | Archivo Familiar</title>
+  <style>
+    :root{--bg:#101318;--panel:#1c222a;--gold:#e6c18c;--text:#f6f0e8;--muted:#b6b9c0}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:Georgia,serif}button,a{font:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+    header{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:22px 6%}.brand{color:var(--gold);letter-spacing:2px}.small{font:11px Arial,sans-serif;letter-spacing:2px;color:var(--muted)}
+    .hero{position:relative;min-height:75vh;min-height:75svh;display:grid;place-items:center;text-align:center;padding:70px 20px;background:linear-gradient(180deg,#10131855,#101318dd),radial-gradient(ellipse at 65% 30%,#77614b,#1a2934 55%,#101318);overflow:hidden}
+    .hero.has-photo{background:linear-gradient(180deg,#10131855,#101318dd),url('imagenes/portada.jpg') center/cover no-repeat}
+    .hero-inner{max-width:760px;animation:rise 1.2s ease both}.eyebrow{font:11px Arial,sans-serif;letter-spacing:2.5px;color:var(--gold)}h1{font-size:clamp(43px,8vw,84px);line-height:1.05;font-weight:normal;margin:20px 0}h1 span{color:var(--gold)}.intro{font:15px/1.8 Arial,sans-serif;max-width:460px;margin:auto;color:#e2ded7}.cta{display:inline-block;margin-top:28px;padding:15px 23px;background:var(--gold);color:#151515;text-decoration:none;font:12px Arial,sans-serif;letter-spacing:1px}
+    main{max-width:1150px;margin:auto;padding:65px 6%}h2{font-size:clamp(30px,5vw,47px);font-weight:normal;margin:12px 0}.description{font:14px/1.7 Arial,sans-serif;color:var(--muted)}.years{display:flex;flex-wrap:wrap;gap:10px;margin:28px 0}.year{border:1px solid #6d7075;color:var(--text);background:transparent;padding:11px 23px}.year[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#101318}
+    .gallery,.photos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.photos{margin-top:24px}.memory-photo{width:100%;height:280px;object-fit:cover;display:block;background:var(--panel);border:1px solid #343b43}.photos .placeholder{height:280px}.photo-empty{grid-column:1/-1;color:var(--muted);font:14px/1.7 Arial,sans-serif}.card{border:1px solid #343b43;background:var(--panel);color:var(--text);padding:0;text-align:left;overflow:hidden;transition:border-color .2s}.card:hover,.card[aria-pressed="true"]{border-color:var(--gold)}.photo{width:100%;height:205px;object-fit:cover;display:block;background:linear-gradient(135deg,#324d58,#82694e)}.placeholder{height:205px;display:grid;place-items:center;background:linear-gradient(135deg,#324d58,#82694e);font-size:46px}.card-title{display:block;padding:15px;font-size:18px}.card-hint{display:block;padding:0 15px 15px;color:var(--gold);font:11px Arial,sans-serif;letter-spacing:1px}.story{background:var(--panel);border-left:3px solid var(--gold);padding:24px;margin-top:22px;min-height:135px}.story h3{font-size:25px;font-weight:normal;margin:9px 0}.story p{font:14px/1.7 Arial,sans-serif;color:var(--muted);margin-bottom:0}footer{text-align:center;padding:30px;color:var(--muted);font:11px Arial,sans-serif;letter-spacing:1px}
+    @keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}@media(max-width:700px){header{padding:18px}.gallery,.photos{grid-template-columns:1fr 1fr}.photo,.placeholder{height:145px}.photos .placeholder{height:210px}.memory-photo{height:210px}.hero{min-height:65svh}main{padding:45px 18px}}@media(max-width:430px){.gallery,.photos{grid-template-columns:1fr}.photo,.placeholder{height:210px}.photos .placeholder{height:260px}.memory-photo{height:260px}.small{display:none}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero-inner{animation:none}}
+  </style>
+</head>
+<body>
+  <header><div class="brand">✦ NUESTRA HISTORIA</div><div class="small">ARCHIVO FAMILIAR</div></header>
+  <section class="hero" id="inicio"><div class="hero-inner"><div class="eyebrow">UNA HISTORIA QUE VALE LA PENA CONTAR</div><h1>Los momentos<br>que nos <span>unen.</span></h1><p class="intro">Una vida llena de pequeños instantes que se convierten en nuestros recuerdos más grandes.</p><a class="cta" href="#recuerdos">EXPLORAR NUESTRA HISTORIA ↓</a></div></section>
+  <main id="recuerdos"><div class="eyebrow">CAPÍTULOS DE NUESTRA VIDA</div><h2>El tiempo se convierte<br>en recuerdos.</h2><p class="description" id="load-status" aria-live="polite">Cargando álbumes...</p><nav class="years" id="years" aria-label="Seleccionar año"></nav><div class="gallery" id="gallery" aria-label="Álbumes del año"></div><div class="photos" id="photos" aria-label="Fotos del álbum" aria-live="polite"></div><article class="story" aria-live="polite"><div class="eyebrow" id="chapter-label">CAPÍTULO</div><h3 id="story-title"></h3><p id="story-description"></p></article></main>
+  <footer>✦ NUESTRA HISTORIA · ARCHIVO FAMILIAR</footer>
+  <script>
+    const albumesPorAnio = [
+      {titulo:'Hogar', descripcion:'Los momentos y espacios que compartimos en familia.', carpeta:'Hogar', icono:'🏡'},
+      {titulo:'Aventuras', descripcion:'Cada aventura nos regala una historia.', carpeta:'Aventuras', icono:'✈️'},
+      {titulo:'Celebraciones', descripcion:'Los días especiales que celebramos juntos.', carpeta:'Celebraciones', icono:'🎂'},
+      {titulo:'Vacaciones', descripcion:'Los paisajes y momentos que compartimos al viajar.', carpeta:'Vacaciones', icono:'🏖️'}
+    ];
+    let albumes = {};
+    const years = document.getElementById('years');
+    const gallery = document.getElementById('gallery');
+    const loadStatus = document.getElementById('load-status');
+    let currentYear;
+
+    function selectAlbum(index) {
+      const album = albumes[currentYear][index];
+      document.getElementById('chapter-label').textContent = `CAPÍTULO ${String(index+1).padStart(2,'0')} · ${currentYear}`;
+      document.getElementById('story-title').textContent = album.titulo;
+      document.getElementById('story-description').textContent = album.descripcion;
+      gallery.querySelectorAll('.card').forEach((card,i) => card.setAttribute('aria-pressed',String(i===index)));
+      const photos = document.getElementById('photos');
+      photos.replaceChildren();
+      if(album.fotos.length === 0) {
+        const empty = document.createElement('p');empty.className='photo-empty';empty.textContent='Aún no hay fotos en este álbum.';
+        photos.append(empty);
+        return;
+      }
+      album.fotos.forEach((foto,i) => {
+        const img = document.createElement('img');img.className='memory-photo';img.src=foto;img.alt=`${album.titulo}, foto ${i+1}`;img.loading='lazy';
+        img.addEventListener('error', () => {const placeholder=document.createElement('div');placeholder.className='placeholder';placeholder.textContent=album.icono;img.replaceWith(placeholder);},{once:true});
+        photos.append(img);
+      });
+    }
+
+    function changeYear(year) {
+      currentYear = year;
+      years.querySelectorAll('button').forEach(button => button.setAttribute('aria-pressed',String(Number(button.dataset.year)===year)));
+      gallery.replaceChildren();
+      albumes[year].forEach((album,index) => {
+        const card = document.createElement('button');card.type='button';card.className='card';
+        const img = document.createElement('img');img.className='photo';img.src=album.imagen;img.alt=album.titulo;img.loading='lazy';
+        img.addEventListener('error', () => {const placeholder=document.createElement('div');placeholder.className='placeholder';placeholder.textContent=album.icono;img.replaceWith(placeholder);},{once:true});
+        const title=document.createElement('strong');title.className='card-title';title.textContent=album.titulo;
+        const hint=document.createElement('span');hint.className='card-hint';hint.textContent='VER FOTOS →';
+        card.append(img,title,hint);card.addEventListener('click',()=>selectAlbum(index));gallery.append(card);
+      });
+      if(albumes[year].length)selectAlbum(0);
+    }
+
+    function initializeAlbums(manifest) {
+      if(!manifest || typeof manifest !== 'object' || Array.isArray(manifest)) throw new Error('El catálogo de fotos tiene un formato inválido.');
+      const yearEntries = Object.entries(manifest).sort(([a],[b])=>Number(a)-Number(b));
+      if(yearEntries.length === 0) throw new Error('El catálogo no contiene años.');
+      yearEntries.forEach(([year,categories]) => {
+        if(!/^\d{4}$/.test(year) || !categories || typeof categories !== 'object' || Array.isArray(categories)) throw new Error(`Datos inválidos para el año ${year}.`);
+        albumesPorAnio.forEach(album => {
+          if(!Array.isArray(categories[album.carpeta])) throw new Error(`Falta la lista de fotos de ${album.carpeta} (${year}).`);
+        });
+      });
+      albumes = Object.fromEntries(yearEntries.map(([year,categories]) => [
+        Number(year),
+        albumesPorAnio.map(album => ({
+          ...album,
+          imagen:`imagenes/${year}/${album.carpeta}/portada.jpg`,
+          fotos:categories[album.carpeta]
+        }))
+      ]));
+      yearEntries.forEach(([year]) => {
+        const button=document.createElement('button');button.type='button';button.className='year';button.dataset.year=year;button.textContent=year;
+        button.addEventListener('click',()=>changeYear(Number(year)));years.append(button);
+      });
+      loadStatus.textContent='Selecciona un año y después un álbum para explorar sus recuerdos.';
+      changeYear(Number(yearEntries[yearEntries.length-1][0]));
+    }
+
+    fetch('fotos.json')
+      .then(response => {
+        if(!response.ok) throw new Error(`No se pudo cargar el catálogo (HTTP ${response.status}).`);
+        return response.json();
+      })
+      .then(initializeAlbums)
+      .catch(error => {
+        loadStatus.textContent='No fue posible cargar el catálogo de fotos.';
+        console.error('Error al cargar fotos.json:',error);
+      });
+    // La portada aparece automáticamente cuando agregas imagenes/portada.jpg y recargas.
+    const testImage = new Image();testImage.onload=()=>document.querySelector('.hero').classList.add('has-photo');testImage.src='imagenes/portada.jpg';
+    changeYear(currentYear);
+  </script>
+</body>
+</html>
